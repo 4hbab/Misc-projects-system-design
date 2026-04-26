@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS urls (
+    id BIGSERIAL PRIMARY KEY,
+    long_url TEXT NOT NULL,
+    short_code VARCHAR(15) UNIQUE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    expires_at TIMESTAMP WITH TIME ZONE
+);
+
+CREATE INDEX idx_short_code ON urls(short_code);
+
+CREATE TABLE IF NOT EXISTS analytics (
+    id BIGSERIAL PRIMARY KEY,
+    short_code VARCHAR(15) NOT NULL,
+    ip_address VARCHAR(45),
+    user_agent TEXT,
+    clicked_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
